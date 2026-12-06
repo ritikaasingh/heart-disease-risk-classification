@@ -1,13 +1,9 @@
-"""Shivam's final model configurations: KNN, SVM and Neural Network (MLP).
+"""Shivam's tuned model configurations: KNN, SVM and Neural Network (MLP).
 
-HOW TO UPDATE: after tuning in notebooks/03_models_knn_svm_nn.ipynb,
-copy search.best_params_ into the matching pipeline below (unfitted).
-Keep the slugs exactly as they are (see src/registry.py MODEL_NAMES).
-Status: DEFAULT settings, not tuned yet.
+Hyperparameters selected using five-fold stratified cross-validation
+on the training data in notebooks/03_models_knn_svm_nn.ipynb.
 
-Note: the "svm" entry is whichever SVM (linear or RBF) scored best.
-It must support predict_proba. scikit-learn 1.9 deprecates SVC(probability=True),
-so wrap the SVC in CalibratedClassifierCV(..., ensemble=False) as below.
+All pipelines are returned unfitted and use the shared preprocessing.
 """
 
 from sklearn.calibration import CalibratedClassifierCV
@@ -23,18 +19,40 @@ def best_models() -> dict:
     return {
         "knn": Pipeline([
             ("prep", build_preprocessor(scale=True)),
-            ("model", KNeighborsClassifier(n_neighbors=51, weights="uniform")),
+            ("model", KNeighborsClassifier(
+                n_neighbors=61,
+                p=2,
+                weights="uniform"
+            )),
         ]),
+
         "svm": Pipeline([
             ("prep", build_preprocessor(scale=True)),
             ("model", CalibratedClassifierCV(
-                SVC(kernel="rbf", C=1.0, gamma="scale", random_state=RANDOM_STATE),
-                ensemble=False)),
+                estimator=SVC(
+                    kernel="linear",
+                    C=1.0,
+                    random_state=RANDOM_STATE
+                ),
+                method="sigmoid",
+                cv=3,
+                ensemble=False
+            )),
         ]),
+
         "mlp": Pipeline([
             ("prep", build_preprocessor(scale=True)),
-            ("model", MLPClassifier(hidden_layer_sizes=(32, 16), alpha=1e-3,
-                                    early_stopping=True, max_iter=300,
-                                    random_state=RANDOM_STATE)),
+            ("model", MLPClassifier(
+                hidden_layer_sizes=(64,),
+                alpha=0.001,
+                learning_rate_init=0.0005,
+                activation="relu",
+                solver="adam",
+                early_stopping=True,
+                validation_fraction=0.1,
+                n_iter_no_change=15,
+                max_iter=300,
+                random_state=RANDOM_STATE
+            )),
         ]),
     }
