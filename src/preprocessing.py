@@ -212,6 +212,44 @@ def prepare_input(raw: pd.DataFrame) -> pd.DataFrame:
     return engineer_features(raw)[FEATURES]
 
 
+# --------------------------------------------------------------------------
+# Raw inputs for the Streamlit app: what the user types in, with the ranges
+# the model was trained on. Predictions outside these ranges are not reliable.
+# --------------------------------------------------------------------------
+RAW_INPUT_SPEC = {
+    # field:       (label,                         min,  max,  default, kind)
+    "age_years":   ("Age (years)",                  30,   65,   50,     "number"),
+    "gender":      ("Gender (1 = female, 2 = male)", 1,    2,    1,      "choice"),
+    "height":      ("Height (cm)",                  130,  210,  165,    "number"),
+    "weight":      ("Weight (kg)",                  35,   200,  70,     "number"),
+    "ap_hi":       ("Systolic BP (mmHg)",           90,   180,  120,    "number"),
+    "ap_lo":       ("Diastolic BP (mmHg)",          60,   120,  80,     "number"),
+    "cholesterol": ("Cholesterol (1 normal, 2 above, 3 well above)", 1, 3, 1, "choice"),
+    "gluc":        ("Glucose (1 normal, 2 above, 3 well above)",     1, 3, 1, "choice"),
+    "smoke":       ("Smokes (0 no, 1 yes)",          0,    1,    0,      "choice"),
+    "alco":        ("Drinks alcohol (0 no, 1 yes)",  0,    1,    0,      "choice"),
+    "active":      ("Physically active (0 no, 1 yes)", 0,  1,    1,      "choice"),
+}
+RAW_INPUT_FIELDS = list(RAW_INPUT_SPEC)
+
+
+def validate_input(raw: dict) -> list[str]:
+    """Return a list of problems with one raw input record (empty list = OK)."""
+    problems = []
+    for field, (label, lo, hi, _, _) in RAW_INPUT_SPEC.items():
+        if field not in raw:
+            problems.append(f"Missing: {label}")
+        elif not lo <= raw[field] <= hi:
+            problems.append(f"{label} must be between {lo} and {hi} (model was trained on this range)")
+    if not problems:
+        if raw["ap_hi"] <= raw["ap_lo"]:
+            problems.append("Systolic BP must be higher than diastolic BP")
+        bmi = raw["weight"] / (raw["height"] / 100) ** 2
+        if not BMI_RANGE[0] <= bmi <= BMI_RANGE[1]:
+            problems.append(f"Height and weight give BMI {bmi:.1f}, outside {BMI_RANGE[0]}-{BMI_RANGE[1]}")
+    return problems
+
+
 SPLIT_NAMES = ("train", "validation", "test")
 
 

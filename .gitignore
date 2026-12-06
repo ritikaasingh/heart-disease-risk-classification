@@ -5,3 +5,7 @@ __pycache__/
 data/raw/
 data/processed/
 *.zip
+# Model files: only the shared preprocessors and the final model are committed.
+models/*.joblib
+!models/preprocessor_*.joblib
+!models/final_model.joblib

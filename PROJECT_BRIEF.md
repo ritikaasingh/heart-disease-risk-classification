@@ -106,6 +106,8 @@ All three sets have 49.4% CVD. The files are in `data/processed/`.
 
 ## 5. Rules for model notebooks (so the comparison at the end is fair)
 
+The full integration contract (standard model names, hand-off files, Git workflow, integration-day plan) is in **`docs/Team_Handbook_Code_Distribution.pdf`**.
+
 1. Start from the shared code. Do not re-clean the data yourself.
    ```python
    import sys; sys.path.insert(0, "..")
@@ -119,7 +121,8 @@ All three sets have 49.4% CVD. The files are in `data/processed/`.
 5. **Never touch `X_test`.** Shivam evaluates the final chosen model on it once.
 6. RBF-SVM and KNN are slow on 47k rows. Tune on a stratified 10–15k subsample of train, then refit the best setting on the full train set. Write that in `notes`.
 7. **Primary metric: ROC-AUC** (threshold-free, good for balanced classes). **Recall** is reported next to it, because missing a disease case costs more than a false alarm.
-8. Baseline to beat (logistic regression, default settings): CV ROC-AUC 0.792 · validation ROC-AUC 0.782, recall 0.656, accuracy 0.723.
+8. When your tuning is finished, copy your best settings into `src/models_<your name>.py` (`best_models()`), then run `python -m src.check_integration` before pushing.
+9. Baseline to beat (logistic regression, default settings): CV ROC-AUC 0.792 · validation ROC-AUC 0.782, recall 0.656, accuracy 0.723.
 
 ## 6. Collaboration setup
 

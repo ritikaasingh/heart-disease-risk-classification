@@ -5,6 +5,7 @@ An educational project. **Not a medical diagnostic tool.**
 
 - [PROJECT_BRIEF.md](PROJECT_BRIEF.md): problem statement, requirements, who does what, collaboration setup, timeline
 - [PREPROCESSING_SUMMARY.md](PREPROCESSING_SUMMARY.md): what was done to the data and why
+- [docs/Team_Handbook_Code_Distribution.pdf](docs/Team_Handbook_Code_Distribution.pdf): **who codes what and how the pieces fit together (read this first)**
 
 ## Project layout
 
@@ -19,6 +20,9 @@ data/
 src/
   preprocessing.py                         cleaning, features, split, scaling, CV (shared by everyone)
   evaluation.py                            record_result() → reports/results/<name>.csv; load_results() → combined table
+  models_ritika.py / models_shivam.py / models_gaurav.py   each member's tuned model settings: best_models()
+  registry.py                              standard model names, save/load final model, predict_risk() for the app
+  check_integration.py                     python -m src.check_integration (run before every push)
 notebooks/
   01_data_understanding_and_preprocessing.ipynb   Ritika (done; + .html copy to read in a browser)
   02_models_logreg_naive_bayes.ipynb              Ritika: Logistic Regression (baseline), Naive Bayes
@@ -32,6 +36,8 @@ reports/figures/                           EDA figures for the report
 ```
 
 ## Setup (each member, once)
+
+Needs **Python 3.12 or newer**.
 
 ```bash
 python -m venv .venv
