@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+.ipynb_checkpoints/
+# Dataset: shared through the team zip, not committed to git.
+data/raw/
+data/processed/
+*.zip
