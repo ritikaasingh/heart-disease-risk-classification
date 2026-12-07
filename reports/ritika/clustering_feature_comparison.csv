@@ -1,6 +1,0 @@
-model,cv_roc_auc_mean,val_roc_auc,val_recall,val_specificity,val_accuracy
-Logistic Regression (+K-Means distances),0.7958,0.7863,0.6516,0.7945,0.7239
-Logistic Regression (+GMM probabilities),0.7936,0.7828,0.6589,0.787,0.7238
-Logistic Regression (L1),0.7922,0.7822,0.655,0.7878,0.7222
-Logistic Regression (L2),0.7922,0.7822,0.6555,0.7876,0.7224
-Logistic Regression (default baseline),0.7921,0.7821,0.6555,0.788,0.7226
