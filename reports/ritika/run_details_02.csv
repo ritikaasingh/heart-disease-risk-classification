@@ -1,6 +1,0 @@
-model,candidates_tried,cv_train_roc_auc,cv_roc_auc,mean_fit_time_s
-Logistic Regression (default baseline),1,0.7925,0.7921,0.1031
-Logistic Regression (L2),7,0.7925,0.7922,0.8769
-Logistic Regression (L1),7,0.7925,0.7922,0.8421
-Naive Bayes,12,0.7807,0.7805,0.032
-Naive Bayes (non-redundant features),12,0.7865,0.7865,0.0198
