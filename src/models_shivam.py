@@ -20,7 +20,7 @@ def best_models() -> dict:
         "knn": Pipeline([
             ("prep", build_preprocessor(scale=True)),
             ("model", KNeighborsClassifier(
-                n_neighbors=61,
+                n_neighbors=71,
                 p=2,
                 weights="uniform"
             )),
