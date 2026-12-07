@@ -1,0 +1,6 @@
+model,Brier score (lower is better)
+LR default baseline,0.1903
+"LR (L2, tuned)",0.1903
+"LR (L1, tuned)",0.1903
+Naive Bayes (17 features),0.2404
+Naive Bayes (10 features),0.2084
