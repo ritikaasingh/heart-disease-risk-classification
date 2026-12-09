@@ -186,13 +186,13 @@ with st.form("prediction_form"):
         smoke = st.selectbox(
             "Smoking",
             [0, 1],
-            format_func=lambda x: "No" if x == 0 else "Yes"
+            format_func=lambda x: "Yes" if x == 0 else "No"
         )
 
         alco = st.selectbox(
             "Alcohol consumption",
             [0, 1],
-            format_func=lambda x: "No" if x == 0 else "Yes"
+            format_func=lambda x: "Yes" if x == 0 else "No"
         )
 
         active = st.selectbox(
