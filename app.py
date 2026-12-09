@@ -7,14 +7,15 @@ import numpy as np
 import pandas as pd
 import streamlit as st
 
+
 # --------------------------------------------------
 # 1. Load model and metadata
 # --------------------------------------------------
 
-BASE_DIR = Path(__file__).parent
+BASE_DIR = Path(__file__).resolve().parent
 
-MODEL_PATH = BASE_DIR / "model.joblib"
-METADATA_PATH = BASE_DIR / "metadata.json"
+MODEL_PATH = BASE_DIR / "models" / "model.joblib"
+METADATA_PATH = BASE_DIR / "models" / "metadata.json"
 
 st.set_page_config(
     page_title="Cardiovascular Disease Prediction",
@@ -33,8 +34,12 @@ def load_model():
     return model, metadata
 
 
-if not MODEL_PATH.exists() or not METADATA_PATH.exists():
-    st.error("Model or metadata file not found.")
+if not MODEL_PATH.exists():
+    st.error(f"Model file not found: {MODEL_PATH}")
+    st.stop()
+
+if not METADATA_PATH.exists():
+    st.error(f"Metadata file not found: {METADATA_PATH}")
     st.stop()
 
 try:
@@ -94,7 +99,6 @@ def prepare_input(
         "active": float(active)
     }
 
-    # Enforce exact feature order from training metadata
     input_df = pd.DataFrame([features])
     input_df = input_df[metadata["features"]]
 
@@ -126,6 +130,7 @@ with st.form("prediction_form"):
     col1, col2 = st.columns(2)
 
     with col1:
+
         age = st.number_input(
             "Age (years)",
             min_value=18,
@@ -157,6 +162,7 @@ with st.form("prediction_form"):
         )
 
     with col2:
+
         cholesterol = st.selectbox(
             "Cholesterol",
             [1, 2, 3],
@@ -250,6 +256,7 @@ if submitted:
     )
 
     try:
+
         probability = float(
             model.predict_proba(input_data)[0, 1]
         )
