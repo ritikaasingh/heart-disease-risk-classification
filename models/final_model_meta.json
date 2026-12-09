@@ -1,0 +1,45 @@
+{
+  "slug": "xgboost",
+  "model_name": "XGBoost",
+  "threshold": 0.5196391344070435,
+  "features": [
+    "age_years",
+    "height",
+    "weight",
+    "bmi",
+    "ap_hi",
+    "ap_lo",
+    "pulse_pressure",
+    "map",
+    "cholesterol",
+    "gluc",
+    "bp_stage",
+    "bmi_class",
+    "lifestyle_risk",
+    "is_male",
+    "smoke",
+    "alco",
+    "active"
+  ],
+  "trained_on": "train + validation (57,804 rows)",
+  "validation_metrics": {
+    "roc_auc": 0.7913279839182306,
+    "pr_auc": 0.7705202549913508,
+    "accuracy": 0.7307126752279188,
+    "precision": 0.7629765732659624,
+    "recall": 0.6595195552908477,
+    "specificity": 0.8001549186676995,
+    "f1": 0.7074858907464594
+  },
+  "test_metrics": {
+    "roc_auc": 0.803179015948134,
+    "pr_auc": 0.788432295084273,
+    "accuracy": 0.7328693265366141,
+    "precision": 0.7562056737588653,
+    "recall": 0.6773873337303951,
+    "specificity": 0.7869868319132456,
+    "f1": 0.7146298041679757
+  },
+  "saved": "2026-12-09",
+  "notes": "Selected by validation ROC-AUC; PR-AUC secondary tie-breaker. Threshold chosen on validation by maximizing Youden's J. Refitted on train + validation; held-out test evaluated once."
+}
