@@ -1,0 +1,73 @@
+{
+    "slug": "monotonic_xgboost",
+    "model_name": "Monotonic XGBoost",
+    "threshold": 0.5196391344070435,
+    "features": [
+        "age_years",
+        "height",
+        "weight",
+        "bmi",
+        "ap_hi",
+        "ap_lo",
+        "pulse_pressure",
+        "map",
+        "cholesterol",
+        "gluc",
+        "bp_stage",
+        "bmi_class",
+        "lifestyle_risk",
+        "is_male",
+        "smoke",
+        "alco",
+        "active"
+    ],
+    "monotonic_constraints": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        1,
+        0,
+        1,
+        1,
+        -1
+    ],
+    "trained_on": "train split (47,603 rows)",
+    "validation_metrics": {
+        "roc_auc": 0.7909,
+        "pr_auc": 0.7712,
+        "accuracy": 0.7303,
+        "precision": 0.7523,
+        "recall": 0.6766,
+        "f1": 0.7124,
+        "brier_score": 0.18475
+    },
+    "test_metrics": {
+        "roc_auc": 0.8025,
+        "pr_auc": 0.786,
+        "accuracy": 0.735,
+        "precision": 0.7594,
+        "recall": 0.6782,
+        "f1": 0.7165,
+        "brier_score": 0.1797
+    },
+    "confusion_matrix": [
+        [
+            4082,
+            1082
+        ],
+        [
+            1621,
+            3416
+        ]
+    ],
+    "notes": "Monotonic constraints applied to smoke, alco, active and lifestyle_risk. Selected after validation comparison. Test set evaluated once."
+}
