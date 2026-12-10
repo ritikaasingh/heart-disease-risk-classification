@@ -316,7 +316,6 @@ with st.sidebar:
 
     st.write(
         "**Number of features:** 17")
-    )
 
     st.divider()
 
