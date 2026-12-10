@@ -315,8 +315,7 @@ with st.sidebar:
     )
 
     st.write(
-        "**Number of features:**",
-        len(metadata["features"])
+        "**Number of features:** 17")
     )
 
     st.divider()
